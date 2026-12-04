@@ -1,0 +1,477 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>果宝特攻 · 角色图鉴</title>
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+
+  :root {
+    --orange: #ff8018;
+    --orange-deep: #d94f04;
+    --yellow: #ffc931;
+    --green: #6abf3c;
+    --pink: #ff5f86;
+    --grape: #9b62d6;
+    --ink: #4a2c12;
+    --paper: #fffdf6;
+  }
+
+  body {
+    font-family: "Microsoft YaHei", "PingFang SC", "Hiragino Sans GB", sans-serif;
+    color: var(--ink);
+    min-height: 100vh;
+    overflow-x: hidden;
+    background:
+      radial-gradient(circle at 12% 18%, rgba(255,201,49,.35) 0 9%, transparent 9.5%),
+      radial-gradient(circle at 88% 8%, rgba(106,191,60,.22) 0 7%, transparent 7.5%),
+      radial-gradient(circle at 92% 78%, rgba(255,95,134,.18) 0 8%, transparent 8.5%),
+      linear-gradient(165deg, #fff8e2 0%, #ffeccb 42%, #ebf8d8 100%);
+  }
+
+  /* 背景漂浮水果点缀 */
+  .float-fruit {
+    position: fixed;
+    font-size: 30px;
+    opacity: .28;
+    pointer-events: none;
+    z-index: 0;
+    animation: bob 6s ease-in-out infinite;
+  }
+  .f1 { top: 12%; left: 4%; }
+  .f2 { top: 30%; right: 5%; animation-delay: -1.5s; }
+  .f3 { top: 62%; left: 6%; animation-delay: -3s; }
+  .f4 { top: 82%; right: 8%; animation-delay: -4.2s; }
+  @keyframes bob { 0%,100% { transform: translateY(0) rotate(-8deg); } 50% { transform: translateY(-18px) rotate(8deg); } }
+
+  .wrap { position: relative; z-index: 1; max-width: 1180px; margin: 0 auto; padding: 0 20px; }
+
+  /* 顶部标题 */
+  .hero { text-align: center; padding: 52px 16px 22px; }
+  .hero .eyebrow {
+    display: inline-block;
+    background: var(--ink);
+    color: #ffe9a8;
+    font-size: 13px;
+    letter-spacing: 4px;
+    padding: 7px 18px;
+    border-radius: 999px;
+    margin-bottom: 18px;
+    box-shadow: 0 4px 0 rgba(74,44,18,.25);
+  }
+  .hero h1 {
+    font-size: clamp(2.8rem, 9vw, 5rem);
+    line-height: 1.1;
+    color: #fff5c8;
+    letter-spacing: .12em;
+    -webkit-text-stroke: 1px var(--orange-deep);
+    text-shadow:
+      2px 2px 0 var(--orange-deep), -2px -2px 0 var(--orange-deep),
+      2px -2px 0 var(--orange-deep), -2px 2px 0 var(--orange-deep),
+      0 7px 0 #b23c00, 0 14px 22px rgba(120,50,0,.28);
+  }
+  .hero p { margin-top: 20px; font-size: 16px; color: #8a5a2b; letter-spacing: 2px; }
+
+  /* 区块标题 */
+  .section-head { display: flex; align-items: baseline; gap: 14px; margin: 26px 0 16px; flex-wrap: wrap; }
+  .section-head h2 {
+    font-size: clamp(1.25rem, 3.5vw, 1.7rem);
+    color: var(--orange-deep);
+    display: flex; align-items: center; gap: 9px;
+  }
+  .section-head h2::before {
+    content: ""; width: 10px; height: 26px; border-radius: 6px;
+    background: linear-gradient(var(--yellow), var(--orange));
+    transform: skewX(-12deg);
+  }
+  .section-head span { font-size: 13px; color: #a1744c; }
+
+  /* 轮播 */
+  .carousel { position: relative; }
+  .viewport {
+    overflow: hidden;
+    border-radius: 28px;
+    box-shadow: 0 16px 40px rgba(150,80,20,.18), 0 3px 0 rgba(255,255,255,.9) inset;
+  }
+  .track { display: flex; transition: transform .55s cubic-bezier(.22,.8,.25,1); will-change: transform; }
+
+  .slide {
+    min-width: 100%;
+    display: grid;
+    grid-template-columns: .85fr 1.15fr;
+    align-items: center;
+    gap: 30px;
+    padding: 40px 72px;
+    background:
+      radial-gradient(circle at 82% 18%, rgba(255,255,255,.55) 0 12%, transparent 12.5%),
+      linear-gradient(135deg, #fffdf7 0%, #fff6e6 100%);
+    border: 3px solid rgba(255,255,255,.9);
+  }
+  .slide[data-tone="orange"] { --accent: var(--orange); --soft: #ffe4c2; }
+  .slide[data-tone="pine"]   { --accent: #f5b921; --soft: #fff0c2; }
+  .slide[data-tone="apple"]  { --accent: var(--green); --soft: #e2f5cd; }
+  .slide[data-tone="berry"]  { --accent: var(--pink); --soft: #ffdfe7; }
+  .slide[data-tone="grape"]  { --accent: var(--grape); --soft: #ecddfa; }
+  .slide[data-tone="peach"]  { --accent: #e2558a; --soft: #ffe0ec; }
+
+  .avatar-box { display: flex; justify-content: center; position: relative; }
+  .avatar {
+    width: 190px; height: 190px; border-radius: 50%;
+    display: grid; place-items: center; font-size: 88px;
+    background: radial-gradient(circle at 34% 28%, #fff 0%, var(--soft) 55%, var(--accent) 160%);
+    border: 7px solid #fff;
+    box-shadow: 0 12px 26px rgba(90,45,10,.18), inset 0 -8px 0 rgba(0,0,0,.05);
+    position: relative; z-index: 1;
+  }
+  .avatar-box::after {
+    content: ""; position: absolute; width: 226px; height: 226px;
+    border: 3px dashed var(--accent); border-radius: 50%; opacity: .45;
+    animation: spin 22s linear infinite;
+  }
+  @keyframes spin { to { transform: rotate(360deg); } }
+  .no-badge {
+    position: absolute; top: -6px; left: 50%; transform: translateX(-50%) rotate(-6deg);
+    background: var(--accent); color: #fff; font-size: 13px; font-weight: 800;
+    padding: 5px 14px; border-radius: 999px; z-index: 2; letter-spacing: 1px;
+    box-shadow: 0 4px 0 rgba(0,0,0,.12);
+  }
+
+  .slide-info .role {
+    display: inline-block; font-size: 12px; font-weight: 700; letter-spacing: 2px;
+    color: #fff; background: var(--accent); padding: 5px 12px; border-radius: 999px;
+  }
+  .slide-info h3 { font-size: clamp(1.8rem, 5vw, 2.9rem); margin: 14px 0 12px; color: var(--ink); letter-spacing: 3px; }
+  .slide-info .desc { font-size: 15px; line-height: 1.9; color: #72502f; max-width: 520px; }
+  .chips { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 20px; }
+  .chip {
+    font-size: 13px; padding: 7px 14px; border-radius: 10px; font-weight: 700;
+    background: var(--soft); color: var(--ink); border: 1px solid rgba(0,0,0,.06);
+  }
+  .chip b { color: var(--orange-deep); }
+
+  .nav {
+    position: absolute; top: 50%; transform: translateY(-50%);
+    width: 50px; height: 50px; border: none; border-radius: 50%;
+    background: #fff; color: var(--orange-deep); font-size: 30px; line-height: 1;
+    cursor: pointer; z-index: 3; box-shadow: 0 6px 16px rgba(120,60,10,.25);
+    transition: transform .2s, background .2s;
+  }
+  .nav:hover { transform: translateY(-50%) scale(1.1); background: var(--yellow); }
+  .nav:focus-visible { outline: 3px solid var(--orange-deep); outline-offset: 3px; }
+  .nav.prev { left: -18px; }
+  .nav.next { right: -18px; }
+
+  .dots { display: flex; justify-content: center; gap: 9px; margin-top: 20px; }
+  .dot {
+    width: 12px; height: 12px; border-radius: 999px; border: none;
+    background: rgba(120,70,20,.25); cursor: pointer; transition: width .3s, background .3s;
+  }
+  .dot.active { width: 34px; background: var(--orange); }
+  .dot:focus-visible { outline: 3px solid var(--orange-deep); outline-offset: 2px; }
+
+  .progress {
+    width: 180px; height: 4px; margin: 14px auto 0;
+    background: rgba(120,70,20,.16); border-radius: 999px; overflow: hidden;
+  }
+  .progress span {
+    display: block; height: 100%; width: 0; border-radius: 999px;
+    background: linear-gradient(90deg, var(--yellow), var(--orange));
+  }
+  .progress span.run { animation: fill 4s linear forwards; }
+  @keyframes fill { from { width: 0; } to { width: 100%; } }
+
+  /* 表格 */
+  .table-card {
+    background: var(--paper); border-radius: 24px; overflow: hidden;
+    box-shadow: 0 14px 34px rgba(150,80,20,.14); border: 3px solid #fff;
+  }
+  table { width: 100%; border-collapse: collapse; }
+  thead th {
+    background: linear-gradient(100deg, var(--orange-deep), var(--orange));
+    color: #fff5d6; font-size: 15px; letter-spacing: 2px;
+    padding: 15px 18px; text-align: left; white-space: nowrap;
+  }
+  tbody tr { border-top: 1px dashed rgba(150,90,30,.18); transition: background .2s; }
+  tbody tr:nth-child(even) { background: #fff8ea; }
+  tbody tr:hover { background: #fff0d4; }
+  tbody td { padding: 16px 18px; font-size: 14px; line-height: 1.8; vertical-align: top; color: #5f4229; }
+  tbody td:first-child { font-weight: 800; color: var(--ink); font-size: 16px; white-space: nowrap; }
+  tbody td:first-child::before {
+    content: ""; display: inline-block; width: 9px; height: 9px; border-radius: 50%;
+    background: var(--orange); margin-right: 9px; vertical-align: middle;
+  }
+  tbody tr:nth-child(2) td:first-child::before { background: #f5b921; }
+  tbody tr:nth-child(3) td:first-child::before { background: var(--green); }
+  tbody tr:nth-child(4) td:first-child::before { background: #e2558a; }
+  tbody tr:nth-child(5) td:first-child::before { background: var(--pink); }
+  tbody tr:nth-child(6) td:first-child::before { background: var(--grape); }
+
+  footer { text-align: center; padding: 34px 16px 44px; color: #a1744c; font-size: 13px; }
+  footer b { color: var(--orange-deep); }
+
+  /* 移动端 */
+  @media (max-width: 760px) {
+    .hero { padding-top: 34px; }
+    .slide { grid-template-columns: 1fr; gap: 18px; padding: 34px 26px 30px; text-align: center; }
+    .avatar { width: 140px; height: 140px; font-size: 64px; }
+    .avatar-box::after { width: 168px; height: 168px; }
+    .slide-info .desc { margin: 0 auto; }
+    .chips { justify-content: center; }
+    .nav { width: 40px; height: 40px; font-size: 24px; top: auto; bottom: -12px; transform: none; }
+    .nav:hover { transform: scale(1.08); }
+    .nav.prev { left: calc(50% - 50px); }
+    .nav.next { right: calc(50% - 50px); }
+    .dots { margin-top: 28px; }
+
+    table, thead, tbody, tr, td { display: block; width: 100%; }
+    thead { display: none; }
+    tbody tr {
+      background: #fff; border-radius: 16px; margin: 12px; padding: 10px 16px;
+      border: 1px solid rgba(150,90,30,.12); box-shadow: 0 4px 12px rgba(150,80,20,.08);
+    }
+    tbody td {
+      border: none; padding: 9px 0; display: grid; grid-template-columns: 56px 1fr;
+      gap: 12px; font-size: 13px; text-align: left;
+    }
+    tbody td::before {
+      content: attr(data-label); font-weight: 800; color: var(--orange-deep); font-size: 13px;
+    }
+    tbody td:first-child { font-size: 17px; border-bottom: 1px dashed rgba(150,90,30,.2); margin-bottom: 4px; }
+    tbody td:first-child::before { display: none; }
+    .table-card { background: transparent; box-shadow: none; border: none; border-radius: 0; }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after { animation-duration: .01ms !important; transition-duration: .01ms !important; }
+  }
+</style>
+</head>
+<body>
+  <span class="float-fruit f1">🍊</span>
+  <span class="float-fruit f2">🍍</span>
+  <span class="float-fruit f3">🍏</span>
+  <span class="float-fruit f4">🍇</span>
+
+  <div class="wrap">
+    <header class="hero">
+      <div class="eyebrow">果冻三剑客 · 机甲出击</div>
+      <h1>果宝特攻</h1>
+      <p>水果英雄角色图鉴 · 正义与梦想的集结</p>
+    </header>
+
+    <main>
+      <section aria-label="主要人物轮播">
+        <div class="section-head">
+          <h2>⚔ 主角登场</h2>
+          <span>自动轮播中 · 也可点击箭头、圆点或左右滑动切换</span>
+        </div>
+
+        <div class="carousel" id="carousel" tabindex="0" aria-label="主要人物轮播，可用左右方向键切换">
+          <button class="nav prev" id="prev" aria-label="上一位角色">&#8249;</button>
+          <div class="viewport">
+            <div class="track" id="track">
+
+              <article class="slide" data-tone="orange">
+                <div class="avatar-box"><span class="no-badge">NO. 01</span><div class="avatar" role="img" aria-label="橙子角色占位图">🍊</div></div>
+                <div class="slide-info">
+                  <span class="role">三剑客 · 老大</span>
+                  <h3>橙留香</h3>
+                  <p class="desc">勇敢正义的香橙剑客，出身三流剑客之家，志向远大，梦想成为建设祖国的栋梁。脑子不太转弯，却总能在关键时刻挺身而出。</p>
+                  <div class="chips"><span class="chip">果宝机甲 <b>香橙战宝</b></span><span class="chip">绝招 <b>天外飞鲜</b></span></div>
+                </div>
+              </article>
+
+              <article class="slide" data-tone="pine">
+                <div class="avatar-box"><span class="no-badge">NO. 02</span><div class="avatar" role="img" aria-label="菠萝角色占位图">🍍</div></div>
+                <div class="slide-info">
+                  <span class="role">三剑客 · 老二</span>
+                  <h3>菠萝吹雪</h3>
+                  <p class="desc">机智又花心的菠萝少侠，鬼点子最多，善于识破敌人的阴谋。看似贪财骄傲，内心善良，最终认清了对梨花诗的真爱。</p>
+                  <div class="chips"><span class="chip">果宝机甲 <b>菠萝战宝</b></span><span class="chip">绝招 <b>菠萝蜜多斩</b></span></div>
+                </div>
+              </article>
+
+              <article class="slide" data-tone="apple">
+                <div class="avatar-box"><span class="no-badge">NO. 03</span><div class="avatar" role="img" aria-label="青苹果角色占位图">🍏</div></div>
+                <div class="slide-info">
+                  <span class="role">三剑客 · 老三</span>
+                  <h3>陆小果</h3>
+                  <p class="desc">含着金汤匙出生的青苹果少爷，天真幽默、爱念诗，脑子常短路却福星高照，屡次化险为夷，是队伍里的幸运星。</p>
+                  <div class="chips"><span class="chip">果宝机甲 <b>小果战宝</b></span><span class="chip">绝招 <b>爱果者导弹</b></span></div>
+                </div>
+              </article>
+
+              <article class="slide" data-tone="peach">
+                <div class="avatar-box"><span class="no-badge">NO. 04</span><div class="avatar" role="img" aria-label="水蜜桃角色占位图">🍑</div></div>
+                <div class="slide-info">
+                  <span class="role">果宝女特攻</span>
+                  <h3>梨花诗</h3>
+                  <p class="desc">优雅清高的水蜜桃少女，天山逍遥派传人。说话总爱断成一截一截，是菠萝吹雪的恋人，也是果宝女特攻中的核心战力。</p>
+                  <div class="chips"><span class="chip">果宝机甲 <b>蜜桃战宝</b></span><span class="chip">绝招 <b>惊天蜜桃杀</b></span></div>
+                </div>
+              </article>
+
+              <article class="slide" data-tone="berry">
+                <div class="avatar-box"><span class="no-badge">NO. 05</span><div class="avatar" role="img" aria-label="草莓角色占位图">🍓</div></div>
+                <div class="slide-info">
+                  <span class="role">果宝女特攻</span>
+                  <h3>上官子怡</h3>
+                  <p class="desc">出身高贵的草莓女特攻，上官世家的小姐。像大姐姐一样照顾伙伴，温柔又坚强，是橙留香的女朋友。</p>
+                  <div class="chips"><span class="chip">果宝机甲 <b>草莓战宝</b></span><span class="chip">绝招 <b>莓力四射剑</b></span></div>
+                </div>
+              </article>
+
+              <article class="slide" data-tone="grape">
+                <div class="avatar-box"><span class="no-badge">NO. 06</span><div class="avatar" role="img" aria-label="葡萄角色占位图">🍇</div></div>
+                <div class="slide-info">
+                  <span class="role">果宝女特攻</span>
+                  <h3>花如意</h3>
+                  <p class="desc">出身富贵的葡萄千金，出手阔绰、富有同情心。非常崇拜陆小果，经常夸赞他的诗，是陆小果的女朋友。</p>
+                  <div class="chips"><span class="chip">果宝机甲 <b>葡萄战宝</b></span><span class="chip">绝招 <b>如意金箍棒</b></span></div>
+                </div>
+              </article>
+
+            </div>
+          </div>
+          <button class="nav next" id="next" aria-label="下一位角色">&#8250;</button>
+          <div class="dots" id="dots" role="tablist" aria-label="选择角色"></div>
+          <div class="progress" aria-hidden="true"><span id="progressBar"></span></div>
+        </div>
+      </section>
+
+      <section aria-label="角色资料表">
+        <div class="section-head">
+          <h2>📜 角色资料</h2>
+          <span>名字 · 生平 · 机甲 · 能力</span>
+        </div>
+        <div class="table-card">
+          <table>
+            <thead>
+              <tr><th>名字</th><th>生平</th><th>机甲</th><th>能力</th></tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td>橙留香</td>
+                <td data-label="生平">三剑客之首，出身三流剑客之家，梦想成为像张三丰一样建设祖国的栋梁。勇敢正义、热忱坚韧，常为朋友两肋插刀，可惜脑子不会转弯，尤其在感情方面。</td>
+                <td data-label="机甲">香橙战宝<br>所持神剑：圣道剑</td>
+                <td data-label="能力">绝招「天外飞鲜」；可施展战宝圣道剑、正气乾坤炮，并与同伴合体使出「果宝机甲移位」。</td>
+              </tr>
+              <tr>
+                <td>菠萝吹雪</td>
+                <td data-label="生平">三剑客老二，来自普通老百姓之家，家住西门口。骄傲多变、花心贪财却心地善良，鬼点子多、善于识破阴谋，最终认清对梨花诗的真爱。</td>
+                <td data-label="机甲">菠萝战宝<br>所持神剑：赤霄剑</td>
+                <td data-label="能力">绝招「菠萝蜜多斩」；另有菠萝蜜多掌、黯然销魂剑，机甲移位合体后发动「爱果者导弹」。</td>
+              </tr>
+              <tr>
+                <td>陆小果</td>
+                <td data-label="生平">三剑客老三，父亲经营苹果手机生意，家财万贯。天真善良、幽默爱念诗，脑子常短路却福星高照，屡次化险为夷。倾心花如意。</td>
+                <td data-label="机甲">小果战宝<br>所持神剑：神将剑（干将剑）</td>
+                <td data-label="能力">绝招「爱果者导弹」；擅长「屁股功」，可与花如意合击「爱心合击弹」。</td>
+              </tr>
+              <tr>
+                <td>梨花诗</td>
+                <td data-label="生平">果宝女特攻之一，天山逍遥派传人，原型为水蜜桃。清高倔强、优雅善良，说话总断成一截一截；是菠萝吹雪的恋人，与上官子怡、花如意是姐妹，第三季成为女特攻之首。</td>
+                <td data-label="机甲">蜜桃战宝<br>所持神剑：风影剑</td>
+                <td data-label="能力">绝招「惊天蜜桃杀」；机甲以速度与飞行见长，可与草莓战宝、葡萄战宝合体为「果宝翼神」。</td>
+              </tr>
+              <tr>
+                <td>上官子怡</td>
+                <td data-label="生平">果宝女特攻之一，上官世家小姐，世代为官、地位尊贵。像大姐姐般照顾伙伴，是橙留香的女友，坚信人要靠努力成为大英雄。</td>
+                <td data-label="机甲">草莓战宝<br>所持神剑：傲尊剑</td>
+                <td data-label="能力">绝招「莓力四射剑」，以迅捷凌厉的剑法守护同伴。</td>
+              </tr>
+              <tr>
+                <td>花如意</td>
+                <td data-label="生平">果宝女特攻之一，出身大富大贵之家，出手阔绰、富有同情心。是陆小果的女友，非常崇拜他，经常夸赞陆小果的诗。</td>
+                <td data-label="机甲">葡萄战宝<br>所持神剑：仙云剑（莫邪剑）</td>
+                <td data-label="能力">绝招「如意金箍棒」；可与陆小果使出合击技「爱心合击弹」。</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+    </main>
+
+    <footer>果宝特攻 · 角色图鉴 &nbsp;|&nbsp; <b>静态页面</b>，无需后端，离线可浏览</footer>
+  </div>
+
+<script>
+  (function () {
+    var track = document.getElementById('track');
+    var slides = Array.prototype.slice.call(track.children);
+    var dotsBox = document.getElementById('dots');
+    var carousel = document.getElementById('carousel');
+    var bar = document.getElementById('progressBar');
+    var INTERVAL = 4000;
+    var index = 0;
+    var timer = null;
+    var reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+    slides.forEach(function (_, i) {
+      var dot = document.createElement('button');
+      dot.className = 'dot' + (i === 0 ? ' active' : '');
+      dot.type = 'button';
+      dot.setAttribute('role', 'tab');
+      dot.setAttribute('aria-label', '显示第 ' + (i + 1) + ' 位角色');
+      dot.setAttribute('aria-selected', i === 0 ? 'true' : 'false');
+      dot.addEventListener('click', function () { go(i); restart(); });
+      dotsBox.appendChild(dot);
+    });
+    var dots = Array.prototype.slice.call(dotsBox.children);
+
+    function resetBar() {
+      bar.classList.remove('run');
+      void bar.offsetWidth;
+      bar.style.animationPlayState = 'running';
+      bar.classList.add('run');
+    }
+    function go(n) {
+      index = (n + slides.length) % slides.length;
+      track.style.transform = 'translateX(-' + (index * 100) + '%)';
+      dots.forEach(function (d, i) {
+        d.classList.toggle('active', i === index);
+        d.setAttribute('aria-selected', i === index ? 'true' : 'false');
+      });
+      slides.forEach(function (s, i) { s.setAttribute('aria-hidden', i === index ? 'false' : 'true'); });
+      resetBar();
+    }
+    function play() {
+      if (reduceMotion) return;
+      if (timer) clearInterval(timer);
+      timer = setInterval(function () { go(index + 1); }, INTERVAL);
+      resetBar();
+    }
+    function stop() {
+      if (timer) { clearInterval(timer); timer = null; }
+      bar.style.animationPlayState = 'paused';
+    }
+    function restart() { stop(); play(); }
+
+    document.getElementById('prev').addEventListener('click', function () { go(index - 1); restart(); });
+    document.getElementById('next').addEventListener('click', function () { go(index + 1); restart(); });
+
+    carousel.addEventListener('mouseenter', stop);
+    carousel.addEventListener('mouseleave', play);
+    carousel.addEventListener('keydown', function (e) {
+      if (e.key === 'ArrowLeft') { e.preventDefault(); go(index - 1); restart(); }
+      if (e.key === 'ArrowRight') { e.preventDefault(); go(index + 1); restart(); }
+    });
+
+    var startX = null;
+    carousel.addEventListener('touchstart', function (e) { startX = e.touches[0].clientX; stop(); }, { passive: true });
+    carousel.addEventListener('touchend', function (e) {
+      if (startX === null) return;
+      var dx = e.changedTouches[0].clientX - startX;
+      if (Math.abs(dx) > 45) { go(index + (dx < 0 ? 1 : -1)); }
+      startX = null;
+      restart();
+    }, { passive: true });
+
+    document.addEventListener('visibilitychange', function () { document.hidden ? stop() : play(); });
+    go(0);
+    play();
+  })();
+</script>
+</body>
+</html>

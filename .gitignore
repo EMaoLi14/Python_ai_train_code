@@ -1,0 +1,23 @@
+# 虚拟环境
+.venv/
+venv/
+
+# Python 缓存
+__pycache__/
+*.pyc
+
+# Jupyter 备份
+.ipynb_checkpoints/
+
+# 日志、临时文件
+*.log
+*.tmp
+
+# IDE 配置
+.idea/
+*.sublime-project
+*.sublime-workspace
+
+# 系统垃圾
+.DS_Store
+Thumbs.db
