@@ -42,10 +42,10 @@ class Car:
 #燃油车
 class FuelCar(Car):
     def charge(self):
-        #调用父类方法,方式一
-        super().charge()
-        #调用父类方法,方式er
-        Car.charge(self)
+        # #调用父类方法,方式一
+        # super().charge()
+        # #调用父类方法,方式er
+        # Car.charge(self)
         print(f"打开油箱,咕嘟咕嘟~")
 
 #电车
